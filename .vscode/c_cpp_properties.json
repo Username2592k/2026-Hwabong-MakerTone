@@ -10,6 +10,7 @@
             "includePath": [
                 "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/include",
                 "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/src",
+                "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/.pio/libdeps/tx/ESP32Servo/src",
                 "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/.pio/libdeps/tx/ArduinoJson/src",
                 "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/.pio/libdeps/tx/LoRa/src",
                 "C:/Users/user/.platformio/packages/framework-arduino-avr/libraries/SPI/src",
@@ -26,6 +27,7 @@
                 "path": [
                     "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/include",
                     "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/src",
+                    "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/.pio/libdeps/tx/ESP32Servo/src",
                     "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/.pio/libdeps/tx/ArduinoJson/src",
                     "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/.pio/libdeps/tx/LoRa/src",
                     "C:/Users/user/.platformio/packages/framework-arduino-avr/libraries/SPI/src",

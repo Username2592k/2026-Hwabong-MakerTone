@@ -1,12 +1,20 @@
 #pragma once
+#include <Arduino.h>
+#include <ArduinoJson.h>
 #include <SPI.h>
 #include <wireless/lora.h>
 #include <wireless/bluetooth.h>
+#include <movement/motorDC.h>
+#include <movement/motorServo.h>
 
 void setup(){
     Serial.begin(115200);
     while (!Serial);
+    
     setupBluetooth("Hwabong-MakerTone");
+    setupMotorServo();
+
+    enableMotors();
 }
 
 void loop(){
@@ -14,6 +22,51 @@ void loop(){
     String message = readBluetoothMessage();
     
     if (message != ""){
+        // JSON 예상
+        // {
+        //   "motor1"{
+        //     "speed": 100,
+        //     "direction": 1,
+        //     "running": 1
+        //   },
+        //   "motor2"{
+        //     "speed": 100,
+        //     "direction": 1,
+        //     "running": 1
+        //   },
+        //   "servo1"{
+        //     "angle": 90
+        //   }
+        // }
+        JsonDocument doc;
+
+        DeserializationError error = deserializeJson(doc, message);
+        if (error) {
+            Serial.print("JSON 파싱 실패: ");
+            Serial.println(error.f_str());
+            return;
+        }
+
+        if (doc.containsKey("motor1")) {
+            JsonObject motor1 = doc["motor1"];
+            int speed = motor1["speed"] | -255;
+            int direction = motor1["direction"] | -255;
+            int running = motor1["running"] | -1;
+            setMotor1(direction, speed, running);
+        }
+        if (doc.containsKey("motor2")) {
+            JsonObject motor2 = doc["motor2"];
+            int speed = motor2["speed"] | -255;
+            int direction = motor2["direction"] | -255;
+            int running = motor2["running"] | -1;
+            setMotor2(direction, speed, running);
+        }
+        if (doc.containsKey("servo1")) {
+            JsonObject servo1 = doc["servo1"];
+            int angle = servo1["angle"] | 90;
+            setServo1(angle);
+        }
+
         Serial.println(message);
     }
 }
