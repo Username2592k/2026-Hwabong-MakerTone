@@ -12,9 +12,10 @@ void setup(){
     while (!Serial);
     
     setupBluetooth("Hwabong-MakerTone");
+    setupMotorDC();
     setupMotorServo();
 
-    enableMotors();
+    resetMotors();
 }
 
 void loop(){
@@ -41,32 +42,38 @@ void loop(){
         JsonDocument doc;
 
         DeserializationError error = deserializeJson(doc, message);
-        if (error) {
+        if (!error) {
+            if (doc.containsKey("motor1")) {
+                JsonObject motor1 = doc["motor1"];
+                int speed = motor1["speed"] | -255;
+                int direction = motor1["direction"] | -255;
+                int running = motor1["running"] | -1;
+                setMotor1(direction, speed, running);
+
+                Serial.println("[Motor1]-------------------------\nSpeed: " + String(speed) + "\n Direction: " + String(direction) + "\n Running: " + String(running));
+            }
+            if (doc.containsKey("motor2")) {
+                JsonObject motor2 = doc["motor2"];
+                int speed = motor2["speed"] | -255;
+                int direction = motor2["direction"] | -255;
+                int running = motor2["running"] | -1;
+                setMotor2(direction, speed, running);
+
+                Serial.println("[Motor2]-------------------------\nSpeed: " + String(speed) + "\n Direction: " + String(direction) + "\n Running: " + String(running));
+            }
+            if (doc.containsKey("servo1")) {
+                JsonObject servo1 = doc["servo1"];
+                int angle = servo1["angle"] | 90;
+                setServo1(angle);
+
+                Serial.println("[Servo1]-------------------------\nAngle: " + String(angle));
+            }
+        } 
+        else {
             Serial.print("JSON 파싱 실패: ");
             Serial.println(error.f_str());
-            return;
         }
 
-        if (doc.containsKey("motor1")) {
-            JsonObject motor1 = doc["motor1"];
-            int speed = motor1["speed"] | -255;
-            int direction = motor1["direction"] | -255;
-            int running = motor1["running"] | -1;
-            setMotor1(direction, speed, running);
-        }
-        if (doc.containsKey("motor2")) {
-            JsonObject motor2 = doc["motor2"];
-            int speed = motor2["speed"] | -255;
-            int direction = motor2["direction"] | -255;
-            int running = motor2["running"] | -1;
-            setMotor2(direction, speed, running);
-        }
-        if (doc.containsKey("servo1")) {
-            JsonObject servo1 = doc["servo1"];
-            int angle = servo1["angle"] | 90;
-            setServo1(angle);
-        }
-
-        Serial.println(message);
+        Serial.println("\n" + message);
     }
 }

@@ -16,7 +16,7 @@
 #define BIN2_PIN 15
 #define EN1_PIN 12
 #define EN2_PIN 14
-#define SERVO_PWM_PIN 22;
+#define SERVO_PWM_PIN 22
 
 #elif defined(USING_CONFIG_TX)
 //#define CONF_TAG "TX"

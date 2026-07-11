@@ -7,6 +7,14 @@ int motor2Speed = 0;
 int motor1Running = 0;
 int motor2Running = 0;
 
+bool securityEnabled = true;
+int securitySpeedLimit = 40;
+
+void setSecurityEnabled(bool enabled) {
+    securityEnabled = enabled;
+    printf("[WARNING] Security %s\n", enabled ? "enabled" : "disabled");
+}
+
 pair<int, int> getMotor1State() {
     return make_pair(motor1Dir, motor1Speed);
 }
@@ -19,10 +27,12 @@ void setupMotorDC() {
     pinMode(AIN1_PIN, OUTPUT);
     pinMode(BIN1_PIN, OUTPUT);
     pinMode(PWMA_PIN, OUTPUT);
+    pinMode(EN1_PIN, OUTPUT);
     
     pinMode(AIN2_PIN, OUTPUT);
     pinMode(BIN2_PIN, OUTPUT);
     pinMode(PWMB_PIN, OUTPUT);
+    pinMode(EN2_PIN, OUTPUT);
 }
 
 void setMotor1(int dir, int speed, int running) {
@@ -30,7 +40,7 @@ void setMotor1(int dir, int speed, int running) {
         dir = motor1Dir;
     } else motor1Dir = dir;
     if (speed == -255) {
-        speed = motor1Speed;
+        speed = min(motor1Speed, securityEnabled ? securitySpeedLimit : numeric_limits<int>::max());
     } else motor1Speed = speed;
     if (running == -1) {
         running = motor1Running;
@@ -57,7 +67,7 @@ void setMotor2(int dir, int speed, int running) {
         dir = motor2Dir;
     } else motor2Dir = dir;
     if (speed == -255) {
-        speed = motor2Speed;
+        speed = min(motor2Speed, securityEnabled ? securitySpeedLimit : numeric_limits<int>::max());
     } else motor2Speed = speed;
     if (running == -1) {
         running = motor2Running;
@@ -79,7 +89,7 @@ void setMotor2(int dir, int speed, int running) {
     digitalWrite(EN2_PIN, running);
 }
 
-void enableMotors() {
+void resetMotors() {
     motor1Dir = 0;
     motor2Dir = 0;
     motor1Speed = 0;

@@ -1,6 +1,7 @@
 #pragma once
 #include <Arduino.h>
 #include <utility>
+#include <limits>
 #include <ArduinoJson.h>
 #include <config/pinConfig.h>
 using namespace std;
@@ -13,5 +14,5 @@ void setupMotorDC();
 void setMotor1(int dir = -255, int speed = -255, int running = -1);
 void setMotor2(int dir = -255, int speed = -255, int running = -1);
 
-void enableMotors();
+void resetMotors();
 void stopMotors();
