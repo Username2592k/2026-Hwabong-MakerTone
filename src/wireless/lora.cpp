@@ -1,15 +1,12 @@
-#pragma once
 #include <Arduino.h>
 #include <SPI.h>
 #include <LoRa.h>
-#include "lora.h"
-#include "pinConfig.h"
-
-String readLoraMessage();
-String sendLoraMessage(String message);
+#include <config/pinConfig.h>
 
 void setupLora(){
-    Serial.println("LoRa Receiver 시작 중...");
+    delay(100);
+    Serial.println("LoRa 시작 중...");
+    //Serial.println("LoRa 모드: " + (char)CONF_TAG);
 
     LoRa.setPins(SS_PIN, RST_PIN, DIO0_PIN);
     if (!LoRa.begin(920E6)){
@@ -17,7 +14,7 @@ void setupLora(){
         while (1);
     }
 
-    Serial.println("[성공] LoRa 초기화 성공! 데이터를 기다리는 중...");
+    Serial.println("[성공] LoRa 초기화 성공! 데이터를 기다리는 중...?");
 }
 
 String readLoraMessage(){
