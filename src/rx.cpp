@@ -1,9 +1,7 @@
 #pragma once
 #include <Arduino.h>
 #include <ArduinoJson.h>
-#include <SPI.h>
-#include <wireless/myLora.h>
-#include <wireless/bluetooth.h>
+#include <wireless/myBluetooth.h>
 #include <movement/motorDC.h>
 #include <movement/motorServo.h>
 
@@ -11,18 +9,18 @@ void setup(){
     Serial.begin(115200);
     while (!Serial);
     
-    setupBluetooth("Hwabong-MakerTone");
+    myBluetooth::setupBluetooth("Hwabong-MakerTone-Slave");
     // setupLora();
-    setupMotorDC();
-    setupMotorServo();
+    motorDC::setupMotorDC();
+    motorServo::setupMotorServo();
 
-    resetMotors();
+    motorDC::resetMotors();
 }
 
 void loop(){
     delay(100);
     // 블루투스 통신
-    String message = readBluetoothMessage();
+    String message = myBluetooth::readBluetoothMessage();
 
     // LoRa 통신
     // String message = readLoraMessage();
@@ -54,7 +52,7 @@ void loop(){
                 int speed = motor1["speed"] | -255;
                 int direction = motor1["direction"] | -255;
                 int running = motor1["running"] | -1;
-                setMotor1(direction, speed, running);
+                motorDC::setMotor1(direction, speed, running);
 
                 Serial.println("[Motor1]-------------------------\nSpeed: " + String(speed) + "\n Direction: " + String(direction) + "\n Running: " + String(running));
             }
@@ -63,14 +61,14 @@ void loop(){
                 int speed = motor2["speed"] | -255;
                 int direction = motor2["direction"] | -255;
                 int running = motor2["running"] | -1;
-                setMotor2(direction, speed, running);
+                motorDC::setMotor2(direction, speed, running);
 
                 Serial.println("[Motor2]-------------------------\nSpeed: " + String(speed) + "\n Direction: " + String(direction) + "\n Running: " + String(running));
             }
             if (doc.containsKey("servo1")) {
                 JsonObject servo1 = doc["servo1"];
                 int angle = servo1["angle"] | 90;
-                setServo1(angle);
+                motorServo::setServo1(angle);
 
                 Serial.println("[Servo1]-------------------------\nAngle: " + String(angle));
             }

@@ -3,5 +3,7 @@
 #include <ESP32Servo.h>
 #include <config/pinConfig.h>
 
-void setupMotorServo();
-void setServo1(int angle);
+namespace motorServo{
+    void setupMotorServo();
+    void setServo1(int angle);
+}

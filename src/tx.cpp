@@ -1,41 +1,52 @@
-#include <SPI.h>
-#include <wireless/myLora.h>
+#include <Arduino.h>
+#include <wireless/myBluetooth.h>
 
 void handleSerial();
 
 void setup() {
-    Serial.begin(9600);
+    Serial.begin(115200);
     while (!Serial);
-    Serial.println("LoRa Transmitter 시작 중...");
-    setupLora();
+    
+    myBluetooth::setupBluetooth("Hwabong-MakerTone-Master", true);
 }
 
 void loop() {
     handleSerial();
-    delay(100);
 }
 
 void handleSerial() {
-    if (Serial.available() == 0) { return; }
+    String message = Serial.readString();
+    message.trim();
 
-    String message = "";
-    
-    while (Serial.available() > 0) {
-        char c = (char)Serial.read();
-        
-        if (c == '\n') {
-            break; 
-        }
-        
-        if (c != '\r') {
-            message += c;
-        }
-        
-        delay(50); 
+    if (message == ""){ return; }
+    Serial.println(message);
+
+    int firstSpace = message.indexOf(' ');
+    String command = "";
+    String argument = "";
+
+    if (firstSpace == -1) { // 변수 1개 또는 2개만 가능
+        command = message;
+    } else {
+        command = message.substring(0, firstSpace);
+        argument = message.substring(firstSpace + 1);
+        argument.trim();
     }
 
-    if (message.length() > 0) {
-        Serial.println("메시지 전송: " + message);
-        sendLoraMessage(message);
+    if (command == "scan"){
+        myBluetooth::scanBluetoothDevices(false, 10000);
+        return;
+    }
+    else if (command == "connect"){ 
+        if (argument != "") {
+            int deviceIndex = argument.toInt();
+            myBluetooth::connectBluetooth(deviceIndex); 
+        } else {
+            Serial.println("Error: Connection index is missing!");
+        }
+    }
+    else {
+        myBluetooth::sendBluetoothMessage(message);
+        Serial.println("Send Message: " + message);
     }
 }

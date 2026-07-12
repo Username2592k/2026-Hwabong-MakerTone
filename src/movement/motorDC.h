@@ -6,13 +6,15 @@
 #include <config/pinConfig.h>
 using namespace std;
 
-pair<int, int> getMotor1State();
-pair<int, int> getMotor2State();
+namespace motorDC{
+    pair<int, int> getMotor1State();
+    pair<int, int> getMotor2State();
 
-void setupMotorDC();
+    void setupMotorDC();
 
-void setMotor1(int dir = -255, int speed = -255, int running = -1);
-void setMotor2(int dir = -255, int speed = -255, int running = -1);
+    void setMotor1(int dir = -255, int speed = -255, int running = -1);
+    void setMotor2(int dir = -255, int speed = -255, int running = -1);
 
-void resetMotors();
-void stopMotors();
+    void resetMotors();
+    void stopMotors();
+}

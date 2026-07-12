@@ -28,10 +28,9 @@ void loop() {
 #include <ESP32Servo.h>
 
 Servo myServo;
-#define MY_SERVO_PWM_PIN 32
 
 void setup() {
-  myServo.attach(MY_SERVO_PWM_PIN); 
+  myServo.attach(32); 
 }
 
 void loop() {
