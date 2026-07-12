@@ -2,7 +2,7 @@
 #include <Arduino.h>
 #include <ArduinoJson.h>
 #include <SPI.h>
-#include <wireless/lora.h>
+#include <wireless/myLora.h>
 #include <wireless/bluetooth.h>
 #include <movement/motorDC.h>
 #include <movement/motorServo.h>
@@ -12,6 +12,7 @@ void setup(){
     while (!Serial);
     
     setupBluetooth("Hwabong-MakerTone");
+    // setupLora();
     setupMotorDC();
     setupMotorServo();
 
@@ -19,8 +20,13 @@ void setup(){
 }
 
 void loop(){
-    delay(50);
+    delay(100);
+    // 블루투스 통신
     String message = readBluetoothMessage();
+
+    // LoRa 통신
+    // String message = readLoraMessage();
+    // Serial.println("수신된 메시지: " + message);
     
     if (message != ""){
         // JSON 예상

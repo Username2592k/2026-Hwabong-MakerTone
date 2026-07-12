@@ -1,6 +1,8 @@
 #pragma once
 #include <Arduino.h>
 #include "BluetoothSerial.h"
+#include "esp_bt_main.h"
+#include "esp_bt_device.h"
 
 extern BluetoothSerial SerialBT; 
 

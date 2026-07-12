@@ -24,15 +24,15 @@ pair<int, int> getMotor2State() {
 }
 
 void setupMotorDC() {
-    pinMode(AIN1_PIN, OUTPUT);
-    pinMode(BIN1_PIN, OUTPUT);
-    pinMode(PWMA_PIN, OUTPUT);
-    pinMode(EN1_PIN, OUTPUT);
+    pinMode(MY_AIN1_PIN, OUTPUT);
+    pinMode(MY_BIN1_PIN, OUTPUT);
+    pinMode(MY_PWMA_PIN, OUTPUT);
+    pinMode(MY_EN1_PIN, OUTPUT);
     
-    pinMode(AIN2_PIN, OUTPUT);
-    pinMode(BIN2_PIN, OUTPUT);
-    pinMode(PWMB_PIN, OUTPUT);
-    pinMode(EN2_PIN, OUTPUT);
+    pinMode(MY_AIN2_PIN, OUTPUT);
+    pinMode(MY_BIN2_PIN, OUTPUT);
+    pinMode(MY_PWMB_PIN, OUTPUT);
+    pinMode(MY_EN2_PIN, OUTPUT);
 }
 
 void setMotor1(int dir, int speed, int running) {
@@ -47,19 +47,19 @@ void setMotor1(int dir, int speed, int running) {
     } else motor1Running = running;
 
     if (dir == -1) {
-        digitalWrite(AIN1_PIN, HIGH);
-        digitalWrite(BIN1_PIN, LOW);
+        digitalWrite(MY_AIN1_PIN, HIGH);
+        digitalWrite(MY_BIN1_PIN, LOW);
     } 
     else if (dir == 1) {
-        digitalWrite(AIN1_PIN, LOW);
-        digitalWrite(BIN1_PIN, HIGH);
+        digitalWrite(MY_AIN1_PIN, LOW);
+        digitalWrite(MY_BIN1_PIN, HIGH);
     } 
     else if (dir == 0) {
-        digitalWrite(AIN1_PIN, LOW);
-        digitalWrite(BIN1_PIN, LOW);
+        digitalWrite(MY_AIN1_PIN, LOW);
+        digitalWrite(MY_BIN1_PIN, LOW);
     }
-    analogWrite(PWMA_PIN, speed);
-    digitalWrite(EN1_PIN, running);
+    analogWrite(MY_PWMA_PIN, speed);
+    digitalWrite(MY_EN1_PIN, running);
 }
 
 void setMotor2(int dir, int speed, int running) {
@@ -74,19 +74,19 @@ void setMotor2(int dir, int speed, int running) {
     } else motor2Running = running;
 
     if (dir == -1) {
-        digitalWrite(AIN2_PIN, HIGH);
-        digitalWrite(BIN2_PIN, LOW);
+        digitalWrite(MY_AIN2_PIN, HIGH);
+        digitalWrite(MY_BIN2_PIN, LOW);
     } 
     else if (dir == 1) {
-        digitalWrite(AIN2_PIN, LOW);
-        digitalWrite(BIN2_PIN, HIGH);
+        digitalWrite(MY_AIN2_PIN, LOW);
+        digitalWrite(MY_BIN2_PIN, HIGH);
     } 
     else if (dir == 0) {
-        digitalWrite(AIN2_PIN, LOW);
-        digitalWrite(BIN2_PIN, LOW);
+        digitalWrite(MY_AIN2_PIN, LOW);
+        digitalWrite(MY_BIN2_PIN, LOW);
     }
-    analogWrite(PWMB_PIN, speed);
-    digitalWrite(EN2_PIN, running);
+    analogWrite(MY_PWMB_PIN, speed);
+    digitalWrite(MY_EN2_PIN, running);
 }
 
 void resetMotors() {

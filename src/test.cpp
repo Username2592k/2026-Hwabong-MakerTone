@@ -1,5 +1,5 @@
-#include <SPI.h>
-#include <LoRa.h>
+/* #include <SPI.h>
+#include <wireless/myLora.h>
 
 #define SS 10
 #define RST 9
@@ -23,4 +23,20 @@ void loop() {
   LoRa.print("Hello, LoRa!");
   LoRa.endPacket();
   delay(5000);
+} */
+
+#include <ESP32Servo.h>
+
+Servo myServo;
+#define MY_SERVO_PWM_PIN 32
+
+void setup() {
+  myServo.attach(MY_SERVO_PWM_PIN); 
+}
+
+void loop() {
+  myServo.write(0);
+  delay(1000);
+  myServo.write(90);
+  delay(1000);
 }

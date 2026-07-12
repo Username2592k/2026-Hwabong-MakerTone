@@ -1,5 +1,5 @@
 #include <SPI.h>
-#include <wireless/lora.h>
+#include <wireless/myLora.h>
 
 void handleSerial();
 
