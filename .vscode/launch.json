@@ -12,8 +12,13 @@
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug",
+<<<<<<< HEAD
             "executable": "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/.pio/build/tx/firmware.elf",
             "projectEnvName": "tx",
+=======
+            "executable": "C:/Users/user/Desktop/2026-Hwabong-MakerTone/.pio/build/nodemcu-32s/firmware.elf",
+            "projectEnvName": "nodemcu-32s",
+>>>>>>> d0e8dfc014b2c4ba61e3eedc1248ece7fa9a2a6c
             "toolchainBinDir": "C:/Users/user/.platformio/packages/toolchain-xtensa-esp32/bin",
             "internalConsoleOptions": "openOnSessionStart",
             "preLaunchTask": {
@@ -25,8 +30,13 @@
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug (skip Pre-Debug)",
+<<<<<<< HEAD
             "executable": "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/.pio/build/tx/firmware.elf",
             "projectEnvName": "tx",
+=======
+            "executable": "C:/Users/user/Desktop/2026-Hwabong-MakerTone/.pio/build/nodemcu-32s/firmware.elf",
+            "projectEnvName": "nodemcu-32s",
+>>>>>>> d0e8dfc014b2c4ba61e3eedc1248ece7fa9a2a6c
             "toolchainBinDir": "C:/Users/user/.platformio/packages/toolchain-xtensa-esp32/bin",
             "internalConsoleOptions": "openOnSessionStart"
         },
@@ -34,8 +44,13 @@
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug (without uploading)",
+<<<<<<< HEAD
             "executable": "C:/Users/user/Desktop/vscode/2026-Hwabong-MakerTone/.pio/build/tx/firmware.elf",
             "projectEnvName": "tx",
+=======
+            "executable": "C:/Users/user/Desktop/2026-Hwabong-MakerTone/.pio/build/nodemcu-32s/firmware.elf",
+            "projectEnvName": "nodemcu-32s",
+>>>>>>> d0e8dfc014b2c4ba61e3eedc1248ece7fa9a2a6c
             "toolchainBinDir": "C:/Users/user/.platformio/packages/toolchain-xtensa-esp32/bin",
             "internalConsoleOptions": "openOnSessionStart",
             "loadMode": "manual"
